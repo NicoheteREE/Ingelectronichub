@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[NOMBRE] ING</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+  :root { --negro:#111827; --naranja:#c2410c; --gris:#f3f4f6; --texto:#4b5563; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:#fff; color:var(--negro); font-family:Inter, sans-serif; }
+  h1, h2, .logo { font-family:'Space Grotesk', sans-serif; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { color:var(--naranja); }
+
+  header { display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center; padding:22px 40px; border-bottom:3px solid var(--negro); }
+  .logo { font-size:28px; font-weight:700; }
+  nav { display:flex; flex-wrap:wrap; gap:28px; font-weight:600; }
+
+  main { max-width:1200px; margin:0 auto; padding:40px; display:flex; flex-direction:column; gap:40px; }
+  .portada { display:flex; flex-wrap:wrap; gap:32px; }
+  .destacado { flex:2 1 520px; min-height:340px; padding:40px; border-radius:8px; background:var(--naranja); color:#fff; display:flex; flex-direction:column; justify-content:flex-end; gap:12px; }
+  .destacado h1 { margin:0; font-size:clamp(28px, 5vw, 46px); line-height:1.1; }
+  .destacado p { margin:0; font-size:18px; }
+  aside { flex:1 1 280px; }
+  aside h2 { margin:0 0 8px; font-size:22px; }
+  .noticia { padding:20px 0; border-bottom:1px solid #d1d5db; }
+  .noticia:last-child { border-bottom:0; }
+  .noticia span { display:block; color:var(--texto); }
+
+  .explora h2 { margin:0 0 20px; font-size:26px; }
+  .rejilla { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:20px; }
+  .tarjeta { border-top:6px solid var(--negro); background:var(--gris); padding:24px; transition:transform .2s, border-color .2s; }
+  .tarjeta:hover { transform:translateY(-4px); border-color:var(--naranja); }
+  .tarjeta h3 { margin:0 0 8px; }
+  .tarjeta p { margin:0; color:var(--texto); }
+
+  footer { padding:24px 40px; border-top:1px solid #d1d5db; color:var(--texto); text-align:center; }
+
+  @media (max-width:600px) {
+    header, main { padding-left:16px; padding-right:16px; }
+    .destacado { flex-basis:100%; padding:24px; min-height:260px; }
+    nav { gap:18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">[NOMBRE] ING</a>
+  <nav>
+    <a href="cursos.html">Cursos</a>
+    <a href="biblioteca.html">Biblioteca</a>
+    <a href="simulacros.html">Simulacros</a>
+    <a href="clases.html">Clases</a>
+  </nav>
+</header>
+
+<main>
+  <div class="portada">
+    <section class="destacado">
+      <strong>DESTACADO</strong>
+      <h1>[Titular de la novedad principal]</h1>
+      <p>[Resumen corto de la noticia, en una o dos líneas.]</p>
+    </section>
+    <aside>
+      <h2>Últimas novedades</h2>
+      <div id="novedades"></div>
+    </aside>
+  </div>
+
+  <section class="explora">
+    <h2>Explora</h2>
+    <div class="rejilla">
+      <a class="tarjeta" href="cursos.html"><h3>Cursos →</h3><p>Temas ordenados por ciclo.</p></a>
+      <a class="tarjeta" href="biblioteca.html"><h3>Biblioteca →</h3><p>Libros y apuntes.</p></a>
+      <a class="tarjeta" href="simulacros.html"><h3>Simulacros →</h3><p>Mide tu avance.</p></a>
+      <a class="tarjeta" href="clases.html"><h3>Clases grabadas →</h3><p>Videos por tema.</p></a>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="anio"></span> [NOMBRE] ING</footer>
+
+<script>
+  // EDITA AQUÍ tus novedades (la primera aparece arriba)
+  const novedades = [
+    { titulo: "[Nuevo material]",   fecha: "[fecha]" },
+    { titulo: "[Próximo evento]",   fecha: "[fecha]" },
+    { titulo: "[Aviso importante]", fecha: "[fecha]" }
+  ];
+
+  const lista = document.getElementById("novedades");
+  novedades.forEach(n => {
+    const div = document.createElement("div");
+    div.className = "noticia";
+    const titulo = document.createElement("strong");
+    titulo.textContent = n.titulo;
+    const fecha = document.createElement("span");
+    fecha.textContent = n.fecha;
+    div.append(titulo, fecha);
+    lista.appendChild(div);
+  });
+
+  document.getElementById("anio").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
