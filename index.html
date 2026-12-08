@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IngeniHub | Cursos de Ingeniería y Ejercicios Resueltos HD</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Soporte para fórmulas matemáticas con MathJax -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <!-- Barra de Navegación -->
+    <header class="navbar">
+        <div class="logo">Ingeni<span>Hub</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#cursos">Cursos</a></li>
+                <li><a href="#ejercicios">Ejercicios HD</a></li>
+                <li><a href="#planes">Planes</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <button class="btn-outline" onclick="abrirModal('login')">Iniciar Sesión</button>
+            <button class="btn-primary" onclick="abrirModal('registro')">Registrarse Gratis</button>
+        </div>
+    </header>
+
+    <!-- Sección Principal (Hero / Lobby) -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">Plataforma Educativa de Alto Nivel</span>
+            <h1>Domina la Ingeniería con Cursos Prácticos y Ejercicios Resueltos en 4K</h1>
+            <p>Accede a clases estructuradas desde cero y explora nuestra biblioteca exclusiva de problemas resueltos paso a paso, con diagramas vectoriales en ultra alta resolución.</p>
+            
+            <div class="search-bar">
+                <input type="text" id="buscador" placeholder="Busca una materia o tema (ej. Cálculo, Álgebra, Física, Química, Circuitos)...">
+                <button class="btn-primary" onclick="buscarContenido()">Buscar</button>
+            </div>
+
+            <div class="stats">
+                <div><strong>+50</strong> Cursos Especializados</div>
+                <div><strong>+1,200</strong> Ejercicios Resueltos HD</div>
+                <div><strong>100%</strong> Paso a Paso</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Explorador de Materias por Etapas -->
+    <section id="cursos" class="section">
+        <div class="section-header">
+            <div>
+                <h2>Ruta de Formación: Ciencias Básicas → Electrónica</h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Comienza por los fundamentos y avanza hacia las materias de especialidad.</p>
+            </div>
+            <div class="filtros">
+                <button class="filtro-btn activo" onclick="filtrar('todos', this)">Todos</button>
+                <button class="filtro-btn" onclick="filtrar('basicas', this)">Ciencias Básicas</button>
+                <button class="filtro-btn" onclick="filtrar('electronica', this)">Electrónica</button>
+                <button class="filtro-btn" onclick="filtrar('gratis', this)">Gratis</button>
+                <button class="filtro-btn" onclick="filtrar('pro', this)">PRO</button>
+            </div>
+        </div>
+
+        <div class="grid-cards" id="contenedor-cursos">
+            <!-- 1. Matemáticas -->
+            <div class="card" data-tipo="gratis" data-etapa="basicas">
+                <div class="card-tag gratis">GRATIS • ETAPA 1</div>
+                <h3>Cálculo Diferencial e Integral</h3>
+                <p>Base matemática para tasas de cambio, áreas y análisis de funciones continuas.</p>
+                <div class="formula-preview">
+                    $$\frac{d}{dt}\int_{0}^{t} x(\tau)\,d\tau = x(t)$$
+                </div>
+                <button class="btn-card">Empezar Curso Gratis</button>
+            </div>
+
+            <!-- 2. Álgebra Lineal -->
+            <div class="card" data-tipo="gratis" data-etapa="basicas">
+                <div class="card-tag gratis">GRATIS • ETAPA 1</div>
+                <h3>Álgebra Lineal</h3>
+                <p>Matrices, espacios vectoriales y transformaciones lineales esenciales para sistemas.</p>
+                <div class="formula-preview">
+                    $$A\vec{v} = \lambda\vec{v}$$
+                </div>
+                <button class="btn-card">Empezar Curso Gratis</button>
+            </div>
+
+            <!-- 3. Física General -->
+            <div class="card" data-tipo="pro" data-etapa="basicas">
+                <div class="card-tag pro">PRO • ETAPA 1</div>
+                <h3>Física: Mecánica y Electromagnetismo</h3>
+                <p>Leyes de Newton, campos eléctricos, magnéticos y ejercicios HD paso a paso.</p>
+                <div class="formula-preview">
+                    $$\vec{F} = q(\vec{E} + \vec{v} \times \vec{B})$$
+                </div>
+                <button class="btn-card-pro">Ver Temario y Ejercicios HD</button>
+            </div>
+
+            <!-- 4. Química General -->
+            <div class="card" data-tipo="pro" data-etapa="basicas">
+                <div class="card-tag pro">PRO • ETAPA 1</div>
+                <h3>Química General y Electroquímica</h3>
+                <p>Enlace químico, reacciones redox y fundamentos de materiales conductores y semiconductores.</p>
+                <div class="formula-preview">
+                    $$E = E^\circ - \frac{RT}{nF}\ln Q$$
+                </div>
+                <button class="btn-card-pro">Ver Temario y Ejercicios HD</button>
+            </div>
+
+            <!-- 5. Próxima etapa: Circuitos -->
+            <div class="card" data-tipo="pro" data-etapa="electronica">
+                <div class="card-tag pro">PRO • ETAPA 2</div>
+                <h3>Circuitos Eléctricos I</h3>
+                <p>Aplicación directa de cálculo y álgebra lineal a mallas, nodos y régimen transitorio.</p>
+                <div class="formula-preview">
+                    $$i(t) = C\frac{dv(t)}{dt}$$
+                </div>
+                <button class="btn-card-pro">Ver Temario y Ejercicios HD</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Muestra de Ejercicios en Alta Resolución -->
+    <section id="ejercicios" class="section bg-dark">
+        <div class="section-header">
+            <h2>Ejercicios Resueltos Únicos (Alta Resolución)</h2>
+            <p>Visualiza cada diagrama de cuerpo libre, circuito y gráfica sin pérdida de calidad.</p>
+        </div>
+        <div class="ejercicio-showcase">
+            <div class="ejercicio-info">
+                <span class="badge-hd">SOLUCIÓN HD VERIFICADA</span>
+                <h3>Problema #402: Análisis de Armadura Isostática</h3>
+                <p>Incluye desglose vectorial completo, ecuaciones de equilibrio por nodo y diagrama de fuerzas internas a color en formato vectorial.</p>
+                <ul>
+                    <li>✔ Zoom infinito sin pixelación</li>
+                    <li>✔ Explicación teórica en cada paso</li>
+                    <li>✔ Descarga en PDF de alta densidad (para usuarios PRO)</li>
+                </ul>
+                <button class="btn-primary">Probar Visor de Ejercicios</button>
+            </div>
+            <div class="ejercicio-preview">
+                <div class="visor-simulado">
+                    <p>[Aquí irá el visor interactivo de tu ejercicio resuelto en HD / SVG]</p>
+                    <span>🔍 Haz clic para hacer Zoom 400%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
