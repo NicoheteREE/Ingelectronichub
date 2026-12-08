@@ -1,0 +1,332 @@
+:root {
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --bg-darker: #090d16;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --accent-pro: #f59e0b;
+    --accent-free: #10b981;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background-color: rgba(15, 23, 42, 0.95);
+    border-bottom: 1px solid #334155;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--text-main);
+}
+
+/* Botones */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    padding: 0.6rem 1.2rem;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #475569;
+    color: var(--text-main);
+    padding: 0.6rem 1.2rem;
+    margin-right: 0.5rem;
+}
+
+.btn-outline:hover {
+    border-color: var(--text-main);
+}
+
+/* Hero / Lobby */
+.hero {
+    padding: 5rem 5%;
+    text-align: center;
+    background: radial-gradient(circle at top, #1e293b 0%, var(--bg-main) 70%);
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.badge {
+    background-color: rgba(59, 130, 246, 0.15);
+    color: var(--primary);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    margin: 1.2rem 0;
+    line-height: 1.2;
+}
+
+.hero p {
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    margin-bottom: 2rem;
+}
+
+.search-bar {
+    display: flex;
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    background: var(--bg-card);
+    padding: 0.4rem;
+    border-radius: 8px;
+    border: 1px solid #334155;
+}
+
+.search-bar input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 0.6rem 1rem;
+    outline: none;
+    font-size: 1rem;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.stats strong {
+    color: var(--text-main);
+    font-size: 1.2rem;
+    display: block;
+}
+
+/* Secciones y Cursos */
+.section {
+    padding: 4rem 5%;
+}
+
+.bg-dark {
+    background-color: var(--bg-darker);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.filtros {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.filtro-btn {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    padding: 0.5rem 1rem;
+}
+
+.filtro-btn.activo, .filtro-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-tag {
+    align-self: flex-start;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.card-tag.gratis {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--accent-free);
+}
+
+.card-tag.pro {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--accent-pro);
+}
+
+.card h3 {
+    margin-bottom: 0.5rem;
+}
+
+.card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.formula-preview {
+    background: var(--bg-darker);
+    padding: 0.8rem;
+    border-radius: 6px;
+    text-align: center;
+    margin-bottom: 1.2rem;
+    font-size: 0.9rem;
+}
+
+.btn-card {
+    width: 100%;
+    padding: 0.7rem;
+    background: #334155;
+    color: white;
+}
+
+.btn-card:hover {
+    background: var(--accent-free);
+}
+
+.btn-card-pro {
+    width: 100%;
+    padding: 0.7rem;
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--accent-pro);
+    border: 1px solid var(--accent-pro);
+}
+
+.btn-card-pro:hover {
+    background: var(--accent-pro);
+    color: #000;
+}
+
+/* Showcase Ejercicios HD */
+.ejercicio-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid #334155;
+}
+
+.badge-hd {
+    color: var(--accent-free);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.ejercicio-info h3 {
+    font-size: 1.5rem;
+    margin: 0.5rem 0 1rem;
+}
+
+.ejercicio-info ul {
+    list-style: none;
+    margin: 1.5rem 0;
+    color: var(--text-muted);
+}
+
+.ejercicio-info li {
+    margin-bottom: 0.5rem;
+}
+
+.visor-simulado {
+    height: 100%;
+    min-height: 250px;
+    background: #0f172a;
+    border: 2px dashed #475569;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1rem;
+    color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+    .ejercicio-showcase {
+        grid-template-columns: 1fr;
+    }
+    .nav-links {
+        display: none;
+    }
+}
